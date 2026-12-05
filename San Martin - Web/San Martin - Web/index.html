@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#D31118">
+    <meta name="description"
+        content="Sitio de hinchas del Club Atlético San Martín de Tucumán: noticias, asociate, indumentaria, galería y más.">
+    <title>San Martín de Tucumán · La Ciudadela</title>
+
+    <!-- Favicon: usa el escudo -->
+    <link rel="icon" type="image/webp" href="assets/img/logo-casm.webp">
+
+    <!-- Tipografías -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Montserrat:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+
+    <!-- Si JS está desactivado, no ocultamos las secciones con animación -->
+    <noscript>
+        <style>
+            .rv {
+                opacity: 1 !important;
+                transform: none !important
+            }
+        </style>
+    </noscript>
+</head>
+
+<body>
+
+    <!-- ============ HEADER ============ -->
+    <header class="site-header">
+        <div class="container header__bar">
+            <a href="#inicio" class="brand" aria-label="C.A.S.M. - Inicio">
+                <!-- IMAGEN: escudo del club (assets/img/logo-casm.webp). Proporción 1:1 o vertical 4:5, fondo transparente. -->
+                <img class="brand__img" src="imagenes/San_Martin_de_Tucuman_logo.svg.webp"
+                    alt="Escudo del Club Atlético San Martín de Tucumán" width="48" height="48">
+                <span class="brand__text h">San Martín<small>de Tucumán</small></span>
+            </a>
+
+            <nav class="nav h" aria-label="Principal">
+                <a style="--d:.2s" href="#inicio">Inicio</a>
+                <a style="--d:.3s" href="#noticias">Noticias</a>
+                <a style="--d:.4s" href="#asociate">Asociate</a>
+                <a style="--d:.5s" href="#indumentaria">Indumentaria</a>
+                <a style="--d:.6s" href="#galeria">Galería Ciruja</a>
+                <a style="--d:.7s" href="#streaming">Streaming</a>
+                <a style="--d:.8s" href="#contacto">Contacto</a>
+            </nav>
+
+            <div class="header__actions">
+                <a href="#asociate" class="btn btn--sm pulse">Hazte socio</a>
+                <button id="burger" class="burger" type="button" aria-label="Abrir menú" aria-expanded="false"
+                    aria-controls="mob">
+                    <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5"
+                        aria-hidden="true">
+                        <path d="M3 7h20M3 13h20M3 19h20" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div id="mob" class="mobile-menu h" hidden>
+            <a href="#inicio">Inicio</a>
+            <a href="#noticias">Noticias</a>
+            <a href="#asociate">Asociate</a>
+            <a href="#indumentaria">Indumentaria</a>
+            <a href="#galeria">Galería Ciruja</a>
+            <a href="#streaming">Streaming</a>
+            <a href="#contacto">Contacto</a>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ============ HERO ============ -->
+        <section id="inicio" class="hero">
+            <!-- IMAGEN: banner principal → assets/img/banner-ciudadela.jpg
+           Proporción horizontal 16:9 (ej. 1920×1080). Se le superpone un degradado rojo/oscuro.
+           Si falta, se ve solo el degradado. -->
+            <img class="hero__bg" src="imagenes/excesohinchas.jpg"
+                alt="Hinchas de San Martín de Tucumán en el estadio La Ciudadela" data-fallback="hide">
+            <div class="hero__overlay"></div>
+            <div class="hero__stripes"></div>
+            <div class="hero__content">
+                <p class="h hero__kicker rv">Club San Martín de Tucumán</p>
+                <h1 class="h hero__title rv">En este día y cada día...<br>
+                    <span class="hero__accent">Asociate</span>
+                </h1>
+                <p class="hero__lead rv">Somos un grupo de periodistas y desarrolladores</p>
+                <a href="#asociate" class="btn btn--white hero__cta rv">Más información</a>
+            </div>
+        </section>
+
+        <!-- ============ CARRUSEL ============ -->
+        <section class="container section--tight" aria-label="Destacados">
+            <div id="car" class="carousel">
+                <div id="track" class="carousel__track">
+
+                    <!-- IMAGEN: assets/img/carrusel/slide-1.jpg · 16:9 (1600×900). Se recorta arriba/abajo: dejá el motivo al centro. -->
+                    <div class="slide slide--1">
+                        <img class="slide__img" src="imagenes/excesohinchas.jpg" alt="La Ciudadela colmada de hinchas"
+                            data-fallback="hide">
+                        <h3 class="h">La Ciudadela suspendida por exceso de hinchas</h3>
+                    </div>
+
+                    <!-- IMAGEN: assets/img/carrusel/slide-2.jpg · 16:9 (1600×900) -->
+                    <div class="slide slide--2">
+                        <img class="slide__img" src="imagenes/solosocios.jpg" alt="Solo socios al estadio"
+                            data-fallback="hide">
+                        <h3 class="h"> Se evalua que solo ingresen socios al estadio </h3>
+                    </div>
+
+                    <!-- IMAGEN: assets/img/carrusel/slide-3.jpg · 16:9 (1600×900) -->
+                    <div class="slide slide--3">
+                        <img class="slide__img" src="imagenes/proyectobutacas.jpg" alt="Proyecto de las butacas"
+                            data-fallback="hide">
+                        <h3 class="h">Proyecto de butacas en la Pellegrini</h3>
+                    </div>
+                    <!-- SLIDE 4: ENCUESTA INTERACTIVA -->
+                    <div class="slide slide--poll">
+                        <div class="poll-box">
+                            <span class="h badge">Encuesta Ciruja</span>
+                            <h3 class="h" id="poll-question">¿Qué te parece el proyecto de butacas en la Pellegrini?
+                            </h3>
+
+                            <div id="poll-options" class="poll-options" role="group" aria-labelledby="poll-question">
+                                <button type="button" class="poll-opt" data-opt="0">
+                                    <span class="poll-opt__label">Totalmente a favor</span>
+                                    <span class="poll-opt__pct"></span>
+                                    <span class="poll-opt__bar"></span>
+                                </button>
+                                <button type="button" class="poll-opt" data-opt="1">
+                                    <span class="poll-opt__label">Prefiero popular de pie</span>
+                                    <span class="poll-opt__pct"></span>
+                                    <span class="poll-opt__bar"></span>
+                                </button>
+                                <button type="button" class="poll-opt" data-opt="2">
+                                    <span class="poll-opt__label">Si se ponen butacas que se haga otra tribuna arriba</span>
+                                    <span class="poll-opt__pct"></span>
+                                    <span class="poll-opt__bar"></span>
+                                </button>
+                            </div>
+
+                            <p id="poll-meta" class="poll-meta">Hacé clic en una opción para votar</p>
+                        </div>
+                    </div>
+                </div>
+                <button id="prev" class="carousel__btn carousel__btn--prev" type="button"
+                    aria-label="Anterior">‹</button>
+                <button id="next" class="carousel__btn carousel__btn--next" type="button"
+                    aria-label="Siguiente">›</button>
+                <div id="dots" class="carousel__dots"></div>
+            </div>
+        </section>
+
+        <!-- ============ NOTICIAS ============ -->
+        <section id="noticias" class="section section--gray">
+            <div class="container">
+                <h2 class="h section__title rv">Noticias <span>del Santo</span></h2>
+                <!-- Las tarjetas se generan desde NOTICIAS en script.js.
+             IMAGEN de cada noticia: assets/img/noticias/noticia-N.jpg · 4:3 (800×600) -->
+                <div id="news" class="news-grid"></div>
+            </div>
+        </section>
+
+        <!-- ============ MEMBRESÍA ============ -->
+        <section id="asociate" class="section container">
+            <h2 class="h section__title section__title--center rv">Elegí tu <span>categoría</span></h2>
+            <p class="section__lead section__lead--center">En estos momentos solo se encuentra disponible el plan plenario
+            </p>
+            <div id="plans" class="plans-grid"></div>
+        </section>
+
+        <!-- ============ INDUMENTARIA (COMPRA Y VENTA) ============ -->
+        <section id="indumentaria" class="section section--gray">
+            <div class="container">
+                <h2 class="h section__title rv">Indumentaria <span>del Santo</span></h2>
+                <p class="section__lead">Compra y venta de camisetas, retro y abrigo entre hinchas. Los precios y
+                    prendas son de ejemplo: reemplazalos por los reales.</p>
+
+                <div class="shop-cta">
+                    <div>
+                        <strong class="h">¿Tenés una prenda para vender o buscás una en particular?</strong>
+                        <p>Publicala en esta vista o armá una consulta lista para enviar.</p>
+                    </div>
+                    <button type="button" class="btn btn--white" data-modal-open>Publicar o consultar una
+                        prenda</button>
+                </div>
+
+                <!-- Filtros y buscador -->
+                <div class="shop-tools">
+                    <div id="chips" class="chips" role="group" aria-label="Filtrar por tipo">
+                        <button type="button" class="chip is-active" data-filter="todos"
+                            aria-pressed="true">Todos</button>
+                        <button type="button" class="chip" data-filter="camisetas"
+                            aria-pressed="false">Camisetas</button>
+                        <button type="button" class="chip" data-filter="retro" aria-pressed="false">Retro</button>
+                        <button type="button" class="chip" data-filter="abrigo" aria-pressed="false">Abrigo /
+                            Entrenamiento</button>
+                    </div>
+                    <label class="search">
+                        <span class="sr-only">Buscar prenda</span>
+                        <input id="q" type="search" placeholder="Buscar por nombre, estado o talle (ej: M, usada)"
+                            autocomplete="off">
+                    </label>
+                </div>
+                <p id="count" class="shop-count" aria-live="polite"></p>
+
+                <!-- Cada tarjeta lleva sus datos en data-* (los usan filtros, buscador y consulta).
+             Para sumar una prenda: copiá una <article> y cambiá data-*, texto e imagen. -->
+                <div id="prendas" class="shop-grid">
+
+                    <article class="prenda" data-nombre="Camiseta titular" data-cat="Titular" data-talle="L"
+                        data-estado="Nueva" data-precio="85000">
+                        <!-- IMAGEN: assets/img/indumentaria/camiseta-titular.jpg · cuadrada 1:1 (800×800), fondo liso -->
+                        <div class="prenda__media">
+                            <img src="assets/img/indumentaria/camiseta-titular.jpg"
+                                alt="Camiseta titular rojiblanca de San Martín de Tucumán" loading="lazy">
+                            <span class="tag tag--estado" data-estado="Nueva">Nueva</span>
+                        </div>
+                        <div class="prenda__body">
+                            <span class="tag tag--cat">Titular</span>
+                            <h3>Camiseta titular</h3>
+                            <p class="prenda__meta">Talle <b>L</b></p>
+                            <p class="prenda__price">$ 85.000</p>
+                            <button type="button" class="btn btn--block btn--sm" data-consultar>Consultar</button>
+                        </div>
+                    </article>
+
+                    <article class="prenda" data-nombre="Camiseta alternativa" data-cat="Alternativa" data-talle="M"
+                        data-estado="Nueva" data-precio="82000">
+                        <!-- IMAGEN: assets/img/indumentaria/camiseta-alternativa.jpg · cuadrada 1:1 (800×800) -->
+                        <div class="prenda__media">
+                            <img src="assets/img/indumentaria/camiseta-alternativa.jpg"
+                                alt="Camiseta alternativa de San Martín de Tucumán" loading="lazy">
+                            <span class="tag tag--estado" data-estado="Nueva">Nueva</span>
+                        </div>
+                        <div class="prenda__body">
+                            <span class="tag tag--cat">Alternativa</span>
+                            <h3>Camiseta alternativa</h3>
+                            <p class="prenda__meta">Talle <b>M</b></p>
+                            <p class="prenda__price">$ 82.000</p>
+                            <button type="button" class="btn btn--block btn--sm" data-consultar>Consultar</button>
+                        </div>
+                    </article>
+
+                    <article class="prenda" data-nombre="Camiseta retro rayada" data-cat="Retro" data-talle="L"
+                        data-estado="Colección" data-precio="120000">
+                        <!-- IMAGEN: assets/img/indumentaria/camiseta-retro.jpg · cuadrada 1:1 (800×800) -->
+                        <div class="prenda__media">
+                            <img src="assets/img/indumentaria/camiseta-retro.jpg"
+                                alt="Camiseta retro rayada de San Martín de Tucumán" loading="lazy">
+                            <span class="tag tag--estado" data-estado="Colección">Colección</span>
+                        </div>
+                        <div class="prenda__body">
+                            <span class="tag tag--cat">Retro</span>
+                            <h3>Camiseta retro rayada</h3>
+                            <p class="prenda__meta">Talle <b>L</b></p>
+                            <p class="prenda__price">$ 120.000</p>
+                            <button type="button" class="btn btn--block btn--sm" data-consultar>Consultar</button>
+                        </div>
+                    </article>
+
+                    <article class="prenda" data-nombre="Camiseta titular usada" data-cat="Titular" data-talle="S"
+                        data-estado="Usada" data-precio="40000">
+                        <!-- IMAGEN: assets/img/indumentaria/camiseta-titular-usada.jpg · cuadrada 1:1 (800×800) -->
+                        <div class="prenda__media">
+                            <img src="assets/img/indumentaria/camiseta-titular-usada.jpg"
+                                alt="Camiseta titular usada en buen estado" loading="lazy">
+                            <span class="tag tag--estado" data-estado="Usada">Usada</span>
+                        </div>
+                        <div class="prenda__body">
+                            <span class="tag tag--cat">Titular</span>
+                            <h3>Camiseta titular usada</h3>
+                            <p class="prenda__meta">Talle <b>S</b></p>
+                            <p class="prenda__price">$ 40.000</p>
+                            <button type="button" class="btn btn--block btn--sm" data-consultar>Consultar</button>
+                        </div>
+                    </article>
+
+                    <article class="prenda" data-nombre="Campera de entrenamiento" data-cat="Entrenamiento"
+                        data-talle="M" data-estado="Usada" data-precio="55000">
+                        <!-- IMAGEN: assets/img/indumentaria/campera-entrenamiento.jpg · cuadrada 1:1 (800×800) -->
+                        <div class="prenda__media">
+                            <img src="assets/img/indumentaria/campera-entrenamiento.jpg"
+                                alt="Campera de entrenamiento del club" loading="lazy">
+                            <span class="tag tag--estado" data-estado="Usada">Usada</span>
+                        </div>
+                        <div class="prenda__body">
+                            <span class="tag tag--cat">Entrenamiento</span>
+                            <h3>Campera de entrenamiento</h3>
+                            <p class="prenda__meta">Talle <b>M</b></p>
+                            <p class="prenda__price">$ 55.000</p>
+                            <button type="button" class="btn btn--block btn--sm" data-consultar>Consultar</button>
+                        </div>
+                    </article>
+
+                    <article class="prenda" data-nombre="Buzo canguro de abrigo" data-cat="Abrigo" data-talle="XL"
+                        data-estado="Nueva" data-precio="70000">
+                        <!-- IMAGEN: assets/img/indumentaria/buzo-abrigo.jpg · cuadrada 1:1 (800×800) -->
+                        <div class="prenda__media">
+                            <img src="assets/img/indumentaria/buzo-abrigo.jpg"
+                                alt="Buzo canguro rojo de abrigo del club" loading="lazy">
+                            <span class="tag tag--estado" data-estado="Nueva">Nueva</span>
+                        </div>
+                        <div class="prenda__body">
+                            <span class="tag tag--cat">Abrigo</span>
+                            <h3>Buzo canguro de abrigo</h3>
+                            <p class="prenda__meta">Talle <b>XL</b></p>
+                            <p class="prenda__price">$ 70.000</p>
+                            <button type="button" class="btn btn--block btn--sm" data-consultar>Consultar</button>
+                        </div>
+                    </article>
+
+                </div>
+                <p id="empty" class="shop-empty" hidden>No encontramos prendas con ese filtro. Probá con otra búsqueda o
+                    publicá la que buscás.</p>
+            </div>
+        </section>
+
+        <!-- ============ GALERÍA ============ -->
+        <section id="galeria" class="section section--dark">
+            <div class="container">
+                <h2 class="h section__title rv">Subí tu foto <span>Ciruja</span></h2>
+                <p class="section__lead section__lead--light">¡Mostrá tu pasión! Subí tu foto en La Ciudadela o con la
+                    camiseta y salí en el mural del hincha.</p>
+                <div class="gallery-grid">
+                    <div class="upload-card">
+                        <label id="drop" class="drop">
+                            <!-- Vista previa de la foto elegida por el usuario (se completa por JS) -->
+                            <img id="prv" class="drop__prv" alt="Vista previa de tu foto" hidden>
+                            <span id="dtxt">Arrastrá tu foto acá o <b>elegila desde tu celular/PC</b></span>
+                            <input id="file" class="sr-only" type="file" accept="image/*">
+                        </label>
+                        <input id="nick" class="input" placeholder="Nombre o apodo" maxlength="30">
+                        <button id="up" type="button" class="btn btn--block">Subir</button>
+                        <p class="upload-card__note">Demo: las fotos se muestran en tu navegador. Para guardarlas
+                            conectá tu backend en <code>subirFoto()</code>.</p>
+                    </div>
+                    <!-- Mural: fotos de hinchas (placeholders iniciales por JS). Proporciones libres, ideal 4:5 o 1:1 -->
+                    <div id="mural" class="mural"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ STREAMING ============ -->
+        <section id="streaming" class="section container">
+            <div class="stream__head">
+                <h2 class="h section__title">Vivo <span>Santo</span></h2>
+                <span id="live" class="h live"></span>
+            </div>
+            <div class="player">
+                <div id="player"></div>
+            </div>
+            <div class="stream__links">
+                <a class="btn btn--sm" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+                <a class="btn btn--sm" href="https://www.twitch.tv/" target="_blank" rel="noopener">Twitch</a>
+                <a class="btn btn--sm" href="https://kick.com/" target="_blank" rel="noopener">Kick</a>
+            </div>
+        </section>
+
+        <!-- ============ TABLA ============ -->
+        <section id="tabla" class="section section--gray">
+            <div class="container container--narrow">
+                <h2 class="h section__title">Tabla de <span>posiciones</span></h2>
+                <p class="section__lead">Primera Nacional. Datos de ejemplo: actualizá el arreglo TABLA y se reordena
+                    sola.</p>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead class="h">
+                            <tr>
+                                <th>#</th>
+                                <th class="left">Equipo</th>
+                                <th>PJ</th>
+                                <th>G</th>
+                                <th>E</th>
+                                <th>P</th>
+                                <th>GF</th>
+                                <th>GC</th>
+                                <th>DG</th>
+                                <th>Pts</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============ FOOTER ============ -->
+    <footer id="contacto" class="footer">
+        <div class="container footer__grid">
+            <div>
+                <div class="h footer__brand">C.A.S.M.</div>
+                <p class="footer__text">Club Atlético San Martín de Tucumán. Estadio La Ciudadela, Tucumán.</p>
+            </div>
+            <div class="footer__links">
+                <div class="h footer__title">Enlaces</div>
+                <a href="#noticias">Noticias</a>
+                <a href="#asociate">Asociate</a>
+                <a href="#indumentaria">Indumentaria</a>
+                <a href="#galeria">Galería</a>
+                <a href="#tabla">Posiciones</a>
+            </div>
+            <div>
+                <div class="h footer__title">Ubicación y redes</div>
+                <a class="btn btn--sm" href="https://www.google.com/maps/search/Estadio+La+Ciudadela+Tucumán"
+                    target="_blank" rel="noopener">Ver mapa del estadio</a>
+                <div class="footer__social">
+                    <a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="https://www.facebook.com/" target="_blank" rel="noopener">Facebook</a>
+                    <a href="https://x.com/" target="_blank" rel="noopener">X</a>
+                </div>
+            </div>
+        </div>
+        <p class="footer__legal">© 2026 Club Atlético San Martín de Tucumán. Sitio de hinchas · Todos los derechos
+            reservados.</p>
+    </footer>
+
+    <!-- ============ MODAL: PUBLICAR O CONSULTAR PRENDA ============ -->
+    <div id="modal" class="modal" hidden>
+        <div class="modal__backdrop" data-modal-close></div>
+        <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <button type="button" class="modal__close" data-modal-close aria-label="Cerrar">×</button>
+            <h3 id="modal-title" class="h">Publicar o consultar una prenda</h3>
+
+            <form id="form" class="form-grid">
+                <div class="field field--full">
+                    <span>¿Qué querés hacer?</span>
+                    <div class="seg">
+                        <label><input type="radio" name="modo" value="publicar" checked><span>Publicar
+                                (vender)</span></label>
+                        <label><input type="radio" name="modo" value="consultar"><span>Consultar
+                                (comprar)</span></label>
+                    </div>
+                </div>
+
+                <label class="field field--full"><span>Prenda</span>
+                    <input name="nombre" required maxlength="60" placeholder="Ej: Camiseta titular 2024">
+                </label>
+                <label class="field"><span>Categoría</span>
+                    <select name="cat">
+                        <option>Titular</option>
+                        <option>Alternativa</option>
+                        <option>Retro</option>
+                        <option>Entrenamiento</option>
+                        <option>Abrigo</option>
+                    </select>
+                </label>
+                <label class="field"><span>Talle</span>
+                    <select name="talle">
+                        <option>XS</option>
+                        <option>S</option>
+                        <option>M</option>
+                        <option selected>L</option>
+                        <option>XL</option>
+                        <option>XXL</option>
+                        <option>Único</option>
+                    </select>
+                </label>
+                <label class="field"><span>Estado</span>
+                    <select name="estado">
+                        <option>Nueva</option>
+                        <option>Usada</option>
+                        <option>Colección</option>
+                    </select>
+                </label>
+                <label class="field"><span id="lbl-precio">Precio (ARS)</span>
+                    <input name="precio" type="number" min="0" step="1000" inputmode="numeric" placeholder="Ej: 45000">
+                </label>
+                <label class="field"><span>Tu nombre</span>
+                    <input name="contacto" maxlength="40" placeholder="Nombre o apodo">
+                </label>
+                <label class="field"><span>Teléfono / WhatsApp</span>
+                    <input name="tel" type="tel" maxlength="25" placeholder="+54 381 ...">
+                </label>
+                <label class="field field--full" data-solo-publicar><span>Foto (opcional)</span>
+                    <!-- IMAGEN: foto de la prenda cargada por quien publica. Conviene cuadrada 1:1 (se recorta con object-fit). -->
+                    <input name="foto" id="foto" type="file" accept="image/*">
+                </label>
+                <label class="field field--full"><span>Detalle / mensaje</span>
+                    <textarea name="notas" rows="2" maxlength="300"
+                        placeholder="Ej: temporada, defectos, si hacés envíos..."></textarea>
+                </label>
+                <label class="field field--full"><span>Mensaje listo para enviar</span>
+                    <textarea id="msg" rows="7" readonly></textarea>
+                </label>
+
+                <div class="form-actions field--full">
+                    <button type="button" id="btn-copiar" class="btn btn--sm btn--ghost">Copiar mensaje</button>
+                    <button type="button" id="btn-wsp" class="btn btn--sm btn--ghost">Enviar por WhatsApp</button>
+                    <button type="submit" id="btn-publicar" class="btn btn--sm">Publicar en la vista</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Aviso breve (copiado, publicado, etc.) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+</body>
+
+</html>
